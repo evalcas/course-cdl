@@ -1,0 +1,24 @@
+id: LAB00_exploration
+title: Exploración Inicial de Datos
+week: W01
+
+notebook: notebook.ipynb
+
+datasets:
+  - name: tips
+    type: url
+    path: https://raw.githubusercontent.com/mwaskom/seaborn-data/master/tips.csv
+
+objectives:
+  - Cargar dataset
+  - Explorar variables
+  - Visualizar datos
+
+tasks:
+  - Ejecutar notebook
+  - Identificar variables
+  - Graficar relación entre variables
+  - Interpretar resultados
+
+evaluation:
+  type: none
