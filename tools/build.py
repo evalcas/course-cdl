@@ -1,34 +1,27 @@
 import argparse
-from pathlib import Path
 
-
-def build_lecture(lecture_path):
-    path = Path(lecture_path)
-
-    if not path.exists():
-        print(f"❌ Lecture no encontrada: {lecture_path}")
-        return
-
-    print(f"📘 Procesando lecture: {path.name}")
-
-    content = path.read_text()
-
-    print("------ CONTENIDO ------")
-    print(content[:300])
-    print("----------------------")
+from cli.dispatcher import dispatch
 
 
 def main():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(
+        description="CDL Build System"
+    )
+
     parser.add_argument("--lecture", type=str)
+    parser.add_argument("--lab", type=str)
+    parser.add_argument("--week", type=str)
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--validate", action="store_true")
 
     args = parser.parse_args()
 
-    if args.lecture:
-        build_lecture(args.lecture)
-    else:
-        print("⚠️ Debes especificar --lecture")
+    dispatch(args)
 
 
 if __name__ == "__main__":
     main()
+
+## para crear un alias para hacer mas facil la creacion de componentes
+## desde la terminal ejecutar
+## alias build="python tools/build.py"
